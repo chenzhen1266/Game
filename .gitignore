@@ -1,0 +1,12 @@
+node_modules/
+*.key
+*.pem
+project.private.config.json
+.env
+.env.*
+!.env.example
+artifacts/
+qa/
+*.log
+.DS_Store
+Thumbs.db

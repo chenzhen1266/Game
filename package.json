@@ -1,0 +1,13 @@
+{
+  "name": "parallel-life-wechat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "平行人生：你的恋爱剧本 · 微信小游戏内测版",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "start": "node scripts/serve.cjs",
+    "test": "node --test test/*.test.cjs",
+    "verify": "node scripts/verify.cjs",
+    "preview:wechat": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/wechat-preview.ps1"
+  }
+}

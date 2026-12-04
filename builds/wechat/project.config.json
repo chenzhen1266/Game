@@ -1,0 +1,17 @@
+{
+  "description": "平行人生：你的恋爱剧本",
+  "projectname": "parallel-life",
+  "appid": "touristappid",
+  "compileType": "game",
+  "libVersion": "3.7.0",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "minified": true,
+    "coverView": false,
+    "urlCheck": true
+  },
+  "packOptions": {
+    "ignore": []
+  }
+}
