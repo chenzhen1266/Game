@@ -1,6 +1,6 @@
 (function(){
  'use strict';
- const canvas=document.getElementById('game');let width=Math.min(innerWidth,430),height=innerHeight;
+ const canvas=document.getElementById('game');canvas.createImage=()=>new Image();let width=Math.min(innerWidth,430),height=innerHeight;
  canvas.style.width=width+'px';canvas.style.height=height+'px';
  let start,move,end,wheel,key,resize;const show=[],hide=[],events=[];
  const point=e=>{const r=canvas.getBoundingClientRect();return {clientX:e.clientX-r.left,clientY:e.clientY-r.top};};

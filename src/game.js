@@ -1,6 +1,6 @@
 'use strict';
 const createPlatform = require('./platform');
-const {round, scene, doors} = require('./art');
+const {round, scene, doors, setImageFactory, setOnAssetsReady} = require('./art');
 const data = require('./data');
 const {buildReport} = require('./engine/report');
 
@@ -153,4 +153,4 @@ P.touch(e=>{const t=e.touches[0];if(t)touch={x:t.clientX,y:t.clientY,last:t.clie
 if(P.api.__onWheel)P.api.__onWheel(d=>{if(confirmAction)return;scroll=Math.max(0,Math.min(maxScroll,scroll+d));render();});
 if(P.api.__onKey)P.api.__onKey(key=>{if(key==='Tab'){focusIndex=(focusIndex+1)%hits.length;const b=hits[focusIndex];if(b&&!b.fixed&&(b.y<TOP||b.y+b.h>BOTTOM)){scroll=Math.max(0,Math.min(maxScroll,scroll+(b.y<TOP?b.y-TOP:b.y+b.h-BOTTOM)));}render();}else if(key==='Enter'||key===' '){const b=hits[focusIndex];if(b)b.fn();}else if(key==='ArrowDown'||key==='PageDown'){scroll=Math.min(maxScroll,scroll+(key==='PageDown'?320:80));render();}else if(key==='ArrowUp'||key==='PageUp'){scroll=Math.max(0,scroll-(key==='PageUp'?320:80));render();}else if(key==='Escape')back();});
 P.resize(()=>{W=P.width;H=P.height;CW=W-PAD*2;TOP=P.navBottom;BOTTOM=H-P.bottom-76;scroll=0;touch=null;focusIndex=-1;render();});
-P.hide(persist);P.show(render);P.shareMenu();P.announce('launch',{version:'0.1.0',restored});render();
+setImageFactory(()=>P.canvas.createImage());setOnAssetsReady(render);P.hide(persist);P.show(render);P.shareMenu();P.announce('launch',{version:'0.1.0',restored});render();
