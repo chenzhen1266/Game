@@ -27,14 +27,18 @@ npm start
 
 ## 分享给其他人（二维码）
 
-`preview/` 本身就是可直接部署的静态站点（相对路径、无构建依赖）。把它放到任意 HTTPS 静态托管后，用网址生成二维码即可：
+**在线地址：<https://chenzhen1266.github.io/Game/>**（GitHub Pages，源为 `docs/`，推送到 `main` 即自动更新）
+
+`preview/` 本身就是可直接部署的静态站点（相对路径、无构建依赖）。改动后重新发布：
 
 ```powershell
-node scripts/package-web.cjs                    # 生成 dist/web 目录与 dist/parallel-life-web.zip
-python scripts/make-qr.py https://你的地址/      # 生成 artifacts/share/qr.png 与 qr-card.png
+node scripts/build.cjs                          # 构建 preview/
+node scripts/package-web.cjs docs               # 生成 docs/（Pages 源）
+python scripts/make-qr.py https://chenzhen1266.github.io/Game/ artifacts/share
+git add docs && git commit -m "chore: rebuild web build" && git push
 ```
 
-`dist/web` 可整个上传到自己的服务器、对象存储（OSS/COS）、Gitee Pages 或 GitHub Pages；`make-qr.py` 需要 `pip install segno pillow`。
+`dist/web`（或 `docs/`）可整个上传到自己的服务器、对象存储（OSS/COS）、Gitee Pages 或 GitHub Pages；`make-qr.py` 需要 `pip install segno pillow`。
 
 没有现成托管时，可以先开一条临时公网隧道边走边测：
 
@@ -43,7 +47,7 @@ node scripts/serve.cjs                  # 终端 1
 powershell -File scripts/tunnel.ps1     # 终端 2：自动准备 cloudflared 并生成二维码
 ```
 
-隧道地址是临时的：本机关机或进程结束即失效，Cloudflare 免费隧道在高峰时还可能限流（返回 429），只适合临时演示。手机与电脑在同一 Wi-Fi 时，`node scripts/serve.cjs` 启动后终端会直接打印手机可访问的局域网地址。
+隧道地址是临时的：本机关机或进程结束即失效，Cloudflare 免费隧道在高峰时还可能限流（返回 429），而且 `*.trycloudflare.com` 在国内移动网络经常直接连不上，只适合临时演示。手机与电脑在同一 Wi-Fi 时，`node scripts/serve.cjs` 启动后终端会直接打印手机可访问的局域网地址。
 
 ## 微信开发者工具运行
 
