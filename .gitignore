@@ -6,7 +6,12 @@ project.private.config.json
 .env.*
 !.env.example
 artifacts/
+dist/
 qa/
 *.log
 .DS_Store
 Thumbs.db
+
+# 参考图与临时产物
+图片/
+

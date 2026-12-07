@@ -221,13 +221,24 @@ const images = new Map();
 let imageFactory = null, onReady = () => {};
 function setImageFactory(factory){imageFactory=factory;}
 function setOnAssetsReady(callback){onReady=callback||(()=>{});}
+// WebViews drop image requests on flaky mobile networks, and a silently failed
+// image would leave a flat gradient on screen forever. Retry twice with a
+// cache-busting suffix, repainting whenever an image finally lands.
+const RETRY_LIMIT=2;
+function loadImage(image,name,attempt=0){
+ image.onload=()=>onReady();
+ image.onerror=()=>{
+  if(attempt<RETRY_LIMIT)setTimeout(()=>loadImage(image,name,attempt+1),700*(attempt+1));
+ };
+ image.src=attempt?`assets/${name}?r=${attempt}`:`assets/${name}`;
+}
 function imageFor(index){
  const name=photoFiles[((index%photoFiles.length)+photoFiles.length)%photoFiles.length];
  if(images.has(name))return images.get(name);
  if(!imageFactory)return null;
  try {
   const image=imageFactory();images.set(name,image);
-  image.onload=()=>onReady();image.onerror=()=>{};image.src=`assets/${name}`;
+  loadImage(image,name);
   return image;
  } catch(_){return null;}
 }

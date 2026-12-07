@@ -25,13 +25,33 @@ npm start
 
 然后访问 <http://127.0.0.1:4178>。Windows 用户也可以双击 `启动本地试玩.cmd`。
 
+## 分享给其他人（二维码）
+
+`preview/` 本身就是可直接部署的静态站点（相对路径、无构建依赖）。把它放到任意 HTTPS 静态托管后，用网址生成二维码即可：
+
+```powershell
+node scripts/package-web.cjs                    # 生成 dist/web 目录与 dist/parallel-life-web.zip
+python scripts/make-qr.py https://你的地址/      # 生成 artifacts/share/qr.png 与 qr-card.png
+```
+
+`dist/web` 可整个上传到自己的服务器、对象存储（OSS/COS）、Gitee Pages 或 GitHub Pages；`make-qr.py` 需要 `pip install segno pillow`。
+
+没有现成托管时，可以先开一条临时公网隧道边走边测：
+
+```powershell
+node scripts/serve.cjs                  # 终端 1
+powershell -File scripts/tunnel.ps1     # 终端 2：自动准备 cloudflared 并生成二维码
+```
+
+隧道地址是临时的：本机关机或进程结束即失效，Cloudflare 免费隧道在高峰时还可能限流（返回 429），只适合临时演示。手机与电脑在同一 Wi-Fi 时，`node scripts/serve.cjs` 启动后终端会直接打印手机可访问的局域网地址。
+
 ## 微信开发者工具运行
 
 1. 使用微信开发者工具导入仓库中的 `builds/wechat/` 目录。
 2. 项目类型选择“小游戏”。
 3. 将配置里的 `touristappid` 占位值替换为你有权限使用的小游戏 AppID，再进行预览或真机调试。
 
-项目目前尚未配置正式 AppID，微信真机体验需使用自己的 AppID 与开发者权限。
+项目目前尚未配置正式 AppID，微信真机体验需使用自己的 AppID 与开发者权限。配置正式 AppID 后，可在开发者工具里上传体验版，再从微信公众平台后台获取体验版二维码分享给其他人（体验成员有人数上限）。
 
 ## 从 GitHub 获取
 
